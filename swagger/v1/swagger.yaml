@@ -1,0 +1,71 @@
+---
+openapi: 3.0.1
+info:
+  title: Hastane Randevu Sistemi API
+  version: v1
+  description: Google Antigravity altyapısı ile güçlendirilmiş randevu sistemi.
+paths:
+  "/appointments":
+    post:
+      summary: Yeni Randevu Oluştur
+      tags:
+      - Randevular
+      parameters: []
+      responses:
+        '201':
+          description: randevu oluşturuldu
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                doctor_name:
+                  type: string
+                patient_name:
+                  type: string
+                appointment_time:
+                  type: string
+                status:
+                  type: string
+              required:
+              - doctor_name
+              - patient_name
+    get:
+      summary: Tüm Randevuları Listele
+      tags:
+      - Randevular
+      responses:
+        '200':
+          description: listelendi
+components:
+  schemas:
+    appointment:
+      type: object
+      properties:
+        id:
+          type: integer
+        doctor_name:
+          type: string
+        patient_name:
+          type: string
+        appointment_time:
+          type: string
+          format: date_time
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date_time
+        updated_at:
+          type: string
+          format: date_time
+      required:
+      - doctor_name
+      - patient_name
+      - status
+servers:
+- url: http://{defaultHost}
+  variables:
+    defaultHost:
+      default: localhost:3000
